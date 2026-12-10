@@ -32,6 +32,61 @@ void reverseSegment(struct Node	*start_node)
 	}
 }
 
+struct Node *reverseBetween(struct Node *head, int m, int n)
+{
+	if(head == NULL || m<=0 || m>=n)
+	{
+		return head;
+	}
+
+	//stack allocated dummy node
+
+	struct Node dummy;
+	dummy.data = 0;
+	dummy.next = head;
+
+	struct Node *before_m = &dummy;
+
+	//move 'before_m' to position M-1
+	
+	for(int i=1;i<=m-1 && before_m!=NULL;i++)
+	{
+		before_m = before_m->next;
+	}
+
+	if(before_m == NULL || before_m->next == NULL)
+	{
+		return head;
+	}
+
+	struct Node *node_m = before_m->next;
+
+	struct Node *node_n = before_m;
+
+	//locate Nth node by moving before_m to N-M+1 positions
+	
+	for(int i=1;i<=n-m+1 && node_n!=NULL;i++)
+	{
+		node_n = node_n->next;
+	}
+
+	if(node_n == NULL)
+	{
+		return head;
+	}
+
+	struct Node *after_n = node_n->next;
+
+	node_n->next = NULL;
+
+	reverseSegment(node_m);
+
+	before_m->next = node_n;
+	node_m->next = after_n;
+
+	return dummy.next;
+}
+
 struct Node *reverseKGroup(struct Node *head,int k)
 {
 	//validation
@@ -234,13 +289,14 @@ int main()
 			case 4:
 				print(head);
 				break;
-			/*case 5:
+			case 5:
 				int m,n;
 				printf("Enter M:");
 				scanf("%d",&m);
 				printf("Enter N:");
 				scanf("%d",&n);
-				head = reverseBetween(head,m,n);*/
+				head = reverseBetween(head,m,n);
+				break;
 			case 6:
 				exit(0);
 			case 7:
